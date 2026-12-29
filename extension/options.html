@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChatGPT Image Manager settings</title>
+    <link rel="stylesheet" href="src/options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>Settings</h1>
+        <p>These preferences stay on this device.</p>
+      </header>
+
+      <section>
+        <h2>Export</h2>
+        <label>
+          Filename template
+          <input id="filenameTemplate" type="text" spellcheck="false">
+        </label>
+        <p class="hint">Tokens: {index}, {prompt}, {conversation}, {imageId}, {date}, {time}</p>
+        <label>
+          Default organization
+          <select id="organizationMode">
+            <option value="flat" selected>All images in one folder</option>
+            <option value="conversation">By conversation when mapping is reliable</option>
+            <option value="date">By date</option>
+          </select>
+        </label>
+        <label>
+          Delay between downloads (ms)
+          <input id="delayMs" type="number" min="0" max="10000" step="100">
+        </label>
+        <label>
+          Retry count
+          <input id="maxRetries" type="number" min="0" max="5" step="1">
+        </label>
+        <label class="toggle">
+          <input id="includeManifest" type="checkbox">
+          Include manifest.json in the ZIP
+        </label>
+        <label class="toggle">
+          <input id="includeCsv" type="checkbox">
+          Include manifest.csv in the ZIP
+        </label>
+        <p class="hint">Original image formats are preserved. This build does not convert files to PNG.</p>
+        <button id="saveSettings" type="button">Save settings</button>
+        <p id="saveStatus" class="hint"></p>
+      </section>
+
+      <section>
+        <h2>Plan</h2>
+        <p id="planStatus">Free plan</p>
+        <p class="hint">Production checkout is not connected yet. For local testing, the development key is CIM-PRO-DEV.</p>
+        <label>
+          Development license key
+          <input id="licenseKey" type="text" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="row">
+          <button id="activateLicense" type="button">Activate local Pro</button>
+          <button id="resetLicense" type="button">Reset to Free</button>
+        </div>
+        <p id="licenseStatus" class="hint"></p>
+      </section>
+
+      <section>
+        <h2>Privacy</h2>
+        <ul>
+          <li>Discovery uses the open ChatGPT page and user-visible images.</li>
+          <li>The extension does not read session tokens or call ChatGPT account APIs.</li>
+          <li>Image files are packaged locally and saved through Chrome downloads.</li>
+          <li>No analytics or remote logging is included.</li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="src/options.js"></script>
+  </body>
+</html>
