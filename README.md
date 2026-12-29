@@ -1,33 +1,76 @@
-# llm-image-downloader
-# LLM Image Downloader
+# ChatGPT Image Manager
 
-**Download, organize, and manage your AI-generated images — all in one place.**
+Local Chrome extension for exporting ChatGPT-generated images into one ZIP archive, with conversation folders only when the source conversation can be identified reliably.
 
-LLM Image Downloader is an open-source project designed to make it easy to bulk download images generated across different AI platforms. Instead of manually saving images one by one, collect your generated images, organize them by conversation, preserve useful metadata, and export everything in a convenient format.
+This repository implements the product plan in `llm-image-export.md`. The first working release focuses on a user-visible page workflow: scan the open ChatGPT tab, select images, download the original files, and save a ZIP with a manifest.
 
-Our goal is to build a unified image downloader that supports multiple AI platforms through a modular provider-based architecture.
+## What this build does
 
-### ✨ Key Features
+- Detects whether the current tab is a supported ChatGPT page
+- Scans images already loaded in a conversation or on the Images page
+- Optionally scrolls the current page to load more visible images
+- Lets you select all, none, or individual images
+- Downloads the original file and keeps the original format
+- Builds one ZIP with `manifest.json` and optional `manifest.csv`
+- Organizes files by conversation, date, or a single folder
+- Falls back honestly when conversation mapping is unavailable
+- Shows progress, pause, cancel, failure details, and retry
+- Keeps processing on-device
 
-- **Bulk Image Download:** Download multiple AI-generated images at once.
-- **Conversation-Based Organization:** Organize downloaded images into folders based on their original conversations, where supported.
-- **Multiple Platform Support:** Extend image downloading across different LLM and AI platforms.
-- **Metadata Preservation:** Retain available prompts, timestamps, conversation details, and image information.
-- **ZIP Export:** Package downloaded images and their folder structure into a single ZIP archive.
-- **Custom File Naming:** Customize filenames and folder structures.
-- **Download Management:** Track progress, retry failed downloads, and manage download jobs.
-- **Privacy-Focused:** Process downloads locally wherever possible, without requiring images to pass through our own servers.
+## What this build does not do
 
-### 🚀 Vision
+- It does not read ChatGPT session tokens
+- It does not call undocumented ChatGPT account or image-library APIs
+- It does not guess a conversation for an unmapped gallery image
+- It does not include a production payment or license server yet
 
-We want to make AI-generated image management simple and accessible, regardless of which AI platform you use.
+OpenAI terms restrict automatic or programmatic extraction of Output. Review current platform terms and Chrome Web Store policy before any public release.
 
-The project is built with extensibility in mind, allowing contributors to add new platform integrations and improve existing ones.
+## Load the extension
 
-### 🤝 Open Source
+Requirements: Chrome 116+ and Node.js 20+.
 
-Contributions, feature requests, bug reports, and new platform integrations are welcome.
+```bash
+npm test
+npm run verify
+npm run build
+```
 
-Let's make managing AI-generated images easier for everyone!
+Then open `chrome://extensions`, enable Developer mode, and load the `dist` folder. The build bundles the content script as a classic file because Chrome content scripts cannot use ES module imports.
 
-**Download less manually. Organize more intelligently.**
+## Use it
+
+1. Sign in to ChatGPT and open a conversation or `https://chatgpt.com/images/`.
+2. Open the extension popup.
+3. Scan loaded images, or click Load images to scroll the page and collect more.
+4. Click Stop when enough images are loaded, then export a ZIP.
+
+On the Images page, ChatGPT first shows a small batch and loads more as the gallery scrolls. Load images keeps scrolling and updates the count until you stop it or the page has no more images. Gallery images stay unmapped unless the page itself exposes a conversation link.
+
+## Free and Pro in this build
+
+- Development builds have no export image limit
+- Local development Pro key: `CIM-PRO-DEV`
+
+Production checkout, webhooks, and license activation are a later milestone.
+
+## Project layout
+
+```text
+extension/          Unpacked Chrome extension
+  manifest.json
+  popup.html
+  options.html
+  offscreen.html
+  src/
+    background.js   Job coordinator
+    content.js      Page bridge
+    adapters/       ChatGPT discovery
+    shared/         ZIP, manifest, sanitizing, entitlements
+scripts/            Icons, build, verify, package
+tests/              Unit tests
+```
+
+## Development notes
+
+See `UPSTREAM.md` for the upstream audit and why this codebase is original. See `PRIVACY.md` for the current data flows.

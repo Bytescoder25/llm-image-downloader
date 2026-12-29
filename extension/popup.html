@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ChatGPT Image Manager</title>
+    <link rel="stylesheet" href="src/popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <img src="assets/icon-32.png" alt="" width="28" height="28">
+          <div>
+            <h1>Image Manager</h1>
+            <p id="pageStatus">Checking the current tab</p>
+          </div>
+        </div>
+        <button id="openOptions" class="icon-button" type="button" title="Settings">Settings</button>
+      </header>
+
+      <section class="notice" id="privacyNotice">
+        Images stay in this browser. The extension reads the open ChatGPT page only after you scan, and it does not send chats or files to a developer server.
+      </section>
+
+      <section class="summary" aria-live="polite">
+        <div>
+          <strong id="imageCount">0</strong>
+          <span>Found</span>
+        </div>
+        <div>
+          <strong id="selectedCount">0</strong>
+          <span>Selected</span>
+        </div>
+        <div>
+          <strong id="planLabel">Free</strong>
+          <span id="limitLabel">20 / export</span>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="scanVisible" class="primary" type="button">Scan loaded images</button>
+        <button id="scanScroll" type="button">Load images</button>
+        <button id="stopScan" type="button" hidden>Stop</button>
+        <button id="selectAll" type="button">Select all</button>
+        <button id="selectNone" type="button">Select none</button>
+      </section>
+
+      <section class="settings-strip">
+        <label>
+          <span>Organize</span>
+          <select id="organizationMode">
+            <option value="flat" selected>One folder</option>
+            <option value="conversation">By conversation</option>
+            <option value="date">By date</option>
+          </select>
+        </label>
+        <label>
+          <span>Delay</span>
+          <input id="delayMs" type="number" min="0" max="10000" step="100">
+        </label>
+      </section>
+
+      <p id="mappingNote" class="mapping-note" hidden></p>
+
+      <section id="jobPanel" class="job-panel" hidden>
+        <div class="progress-track">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div class="job-row">
+          <span id="jobText">Waiting</span>
+          <div class="job-actions">
+            <button id="pauseJob" type="button">Pause</button>
+            <button id="resumeJob" type="button" hidden>Resume</button>
+            <button id="cancelJob" type="button">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="download-panel">
+        <button id="exportSelected" class="download" type="button" disabled>Export selected as ZIP</button>
+        <button id="retryFailed" type="button" disabled>Retry failed</button>
+      </section>
+
+      <section class="list-tools">
+        <label class="search">
+          <span>Filter</span>
+          <input id="filterText" type="search" autocomplete="off" spellcheck="false" placeholder="Prompt or conversation">
+        </label>
+      </section>
+
+      <section id="emptyState" class="empty-state">
+        Open a ChatGPT conversation or the Images page, then scan.
+      </section>
+      <section id="imageList" class="image-list" aria-label="Discovered images"></section>
+      <section id="summaryPanel" class="summary-panel" hidden></section>
+    </main>
+    <script type="module" src="src/popup.js"></script>
+  </body>
+</html>
